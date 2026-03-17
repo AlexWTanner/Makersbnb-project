@@ -1,13 +1,13 @@
 import os
-from flask import Flask, request, render_template
+from flask import Flask, request, render_template, redirect, session
 from lib.database_connection import get_flask_database_connection
 from lib.database_connection import DatabaseConnection
 from lib.user_repository import UserRepository
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 
 # Create a new Flask app
 app = Flask(__name__)
-
+app.secret_key = "VolcanoSecret"
 # connection = DatabaseConnection
 # connection.connect(app)
 # user_repo = UserRepository(connection)
@@ -32,8 +32,26 @@ def post_signup():
 
     user_repo.create(first_name, last_name, email, password_hash)
 
-    return redirect("/home")
+    return redirect("/login")
 
+@app.route("/login", methods=["GET"])
+def get_login():
+    return render_template("login.html")
+
+@app.route("/login", methods=["POST"])
+def post_login():
+    connection = get_flask_database_connection(app)
+    user_repo = UserRepository(connection)
+    email = request.form["email"]
+    password = request.form["password"]
+
+    user = user_repo.find_by_email(email)
+
+    if user and check_password_hash(user["password"], password):
+        session["user_id"] = user["id"]
+        return redirect("/")
+    
+    return render_template("login.html", error="Invalid email or password, sign up instead")
 # GET /index
 # Returns the homepage
 # Try it:

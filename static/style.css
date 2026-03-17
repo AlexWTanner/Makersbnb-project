@@ -14,7 +14,7 @@ body{
     padding: 50px;
     border-radius: 10px;
     width: 300px;
-    height: 350px;
+    height: 400px;
     text-align: center;
 }
 
@@ -44,4 +44,12 @@ body{
 
 .form-container button:hover{
     background-color: #e6e6e6;
+}
+
+.form-container p{
+    color: white;
+}
+
+.form-container a{
+    color: white;
 }
