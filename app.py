@@ -16,11 +16,11 @@ app.secret_key = "VolcanoSecret"
 
 # == Your Routes Here ==
 
-@app.route("/signup", methods=["GET"])
+@app.route("/", methods=["GET"])
 def get_signup():
     return render_template("signup.html")
 
-@app.route("/signup", methods=["POST"])
+@app.route("/", methods=["POST"])
 def post_signup():
     connection = get_flask_database_connection(app)
     user_repo = UserRepository(connection)
@@ -33,7 +33,7 @@ def post_signup():
 
     user_repo.create(first_name, last_name, email, password_hash)
 
-    return redirect("/login")
+    return redirect("/listings")
 
 @app.route("/login", methods=["GET"])
 def get_login():
@@ -59,7 +59,7 @@ def get_listings():
     connection = get_flask_database_connection(app)
     repository = ListingRepository(connection)
     listings = repository.all()
-    return render_template("listings/home.html", listings=listings)
+    return render_template("home.html", listings=listings)
 
 
 @app.route("/listings/<int:id>")
@@ -67,7 +67,7 @@ def get_single_listing(id):
     connection = get_flask_database_connection(app)
     repository = ListingRepository(connection)
     listing = repository.find(id)
-    return render_template("listings/show.html", listing=listing)
+    return render_template("show.html", listing=listing)
 # GET /index
 # Returns the homepage
 # Try it:
