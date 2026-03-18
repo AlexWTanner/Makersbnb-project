@@ -3,14 +3,31 @@
   <head>
     <title>Single Listing</title>
   </head>
+    <link rel="stylesheet" href="/static/style.css" >
   <body>
-    <h1>Listing: {{listing.name}}</h1>
-    <p class="t-description">Description: {{listing.description}}</p>
-    <p class="t-price_per_night">Price: {{listing.price_per_night}}</p>
-    <p class="t-available_from">Available from: {{listing.available_from}}</p>
-    <p class="t-available_to">Available to: {{listing.available_to}}</p>
-    <p>
-        <a href="/listings">Go back to all listings</a>
-    </p>
+    <div class="page-container">
+        <div class="listing-detail-card">
+        <h1>Listing: {{listing.name}}</h1>
+
+        <p id="t-description" class="detail-item"> <strong>Description:</strong><br>
+            {{listing.description}}
+        </p>
+
+        <p id="t-price_per_night" class="detail-item"> <strong>Price:</strong><br>
+            {{"%0.2f" % listing.price_per_night}}
+        </p>
+
+        <p id="t-available_from" class="detail-item"> <strong>Available from:</strong><br>
+            {{listing.available_from}}
+        </p>
+
+        <p id="t-available_to" class="detail-item"> <strong>Available to:</strong><br>
+            {{listing.available_to}}
+        </p>
+        
+        <a href="/listings" class="secondary-btn">Go back to all listings</a>
+
+        </div>
+    </div>
   </body>
 </html>
