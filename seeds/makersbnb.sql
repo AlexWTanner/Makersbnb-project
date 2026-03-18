@@ -49,7 +49,7 @@ CREATE TABLE bookings (
     total_price numeric(10,2),
     -- The foreign key name is always {other_table_singular}_id
     user_id int,
-  constraint fk_user foreign key(user_id)
+    constraint fk_user foreign key(user_id)
     references users(id)
     on delete cascade,
     -- The foreign key name is always {other_table_singular}_id
