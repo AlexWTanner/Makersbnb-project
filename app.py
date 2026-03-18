@@ -4,6 +4,7 @@ from lib.database_connection import get_flask_database_connection
 from lib.database_connection import DatabaseConnection
 from lib.user_repository import UserRepository
 from werkzeug.security import generate_password_hash, check_password_hash
+from lib.listing_repository import ListingRepository
 
 # Create a new Flask app
 app = Flask(__name__)
@@ -49,9 +50,24 @@ def post_login():
 
     if user and check_password_hash(user["password"], password):
         session["user_id"] = user["id"]
-        return redirect("/")
+        return redirect("/listings")
     
     return render_template("login.html", error="Invalid email or password, sign up instead")
+
+@app.route('/listings', methods=['GET'])
+def get_listings():
+    connection = get_flask_database_connection(app)
+    repository = ListingRepository(connection)
+    listings = repository.all()
+    return render_template("listings/home.html", listings=listings)
+
+
+@app.route("/listings/<int:id>")
+def get_single_listing(id):
+    connection = get_flask_database_connection(app)
+    repository = ListingRepository(connection)
+    listing = repository.find(id)
+    return render_template("listings/show.html", listing=listing)
 # GET /index
 # Returns the homepage
 # Try it:

@@ -1,0 +1,31 @@
+<!-- GET /listings -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>MakersBnB</title>
+
+        <!--
+            Head to https://github.com/makersacademy/web-applications-in-python/blob/main/pills/loading_css_or_static_files.md
+            If you're wondering how the CSS file below is being loaded.
+        -->
+    
+        <!-- <link rel="stylesheet" href="/static/style.css" > -->
+    </head>
+    <body>
+        <h1>Listings</h1>
+
+    <ul>
+      {% for listing in listings %}
+        <li>
+            
+          <a href="/listings/{{listing.id}}">{{listing.name}}</a>
+        
+        </li>
+      {% endfor %}
+    </ul>
+    
+    <p>
+      <a href="/new">Add New Listing</a>
+    </p>
+    </body>
+</html>
