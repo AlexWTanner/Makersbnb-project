@@ -21,9 +21,10 @@ DROP SEQUENCE IF EXISTS users_id_seq;
 CREATE SEQUENCE IF NOT EXISTS users_id_seq;
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
-    name text,
+    first_name text,
+    last_name text,
     email varchar(255),
-    password varchar(16)
+    password varchar(255)
 );
 
 CREATE SEQUENCE IF NOT EXISTS listings_id_seq;
@@ -50,8 +51,13 @@ CREATE TABLE bookings (
     -- The foreign key name is always {other_table_singular}_id
     user_id int,
     constraint fk_user foreign key(user_id)
+<<<<<<< HEAD
     references users(id)
     on delete cascade,
+=======
+        references users(id)
+        on delete cascade,
+>>>>>>> bf4f6ee89c2caeda15c6ded0696f5208be80fac8
     -- The foreign key name is always {other_table_singular}_id
     listing_id int, 
     constraint fk_listing foreign key(listing_id)
@@ -60,13 +66,12 @@ CREATE TABLE bookings (
 );
 
 -- Finally, we add any records that are needed for the tests to run
-INSERT INTO users (name, email, password) VALUES ('Sarah', 'sarah@outlook.com', 'sarah123');
-INSERT INTO users (name, email, password) VALUES ('Liyana', 'liyanakm@hotmail.com', 'liyana9876');
-INSERT INTO users (name, email, password) VALUES ('john cena', 'therealjohncena@gmail.com', 'youcantseeme');
+INSERT INTO users (first_name, last_name, email, password) VALUES ('Sarah', 'Gray', 'sarah@outlook.com', 'sarah123');
+INSERT INTO users (first_name, last_name, email, password) VALUES ('Liyana', 'Ali', 'liyanakm@hotmail.com', 'liyana9876');
+INSERT INTO users (first_name, last_name, email, password) VALUES ('John', 'Cena', 'therealjohncena@gmail.com', 'youcantseeme');
 
 INSERT INTO listings (name, description, price_per_night, available_from, available_to, user_id) VALUES ('35 Windsor Avenue', 'Nice house next to beach', 110.25, '2026-03-16', '2026-03-26', 1);
 INSERT INTO listings (name, description, price_per_night, available_from, available_to, user_id) VALUES ('45 Buckingham Palace', 'Large house in the city', 120, '2026-03-16', '2026-03-26', 2);
 INSERT INTO listings (name, description, price_per_night, available_from, available_to, user_id) VALUES ('21 Carnaby Way', 'Small windowless house', 12.25, '2026-04-01', '2026-05-02', 3);
 
 INSERT INTO bookings (check_in, check_out, total_price, user_id, listing_id) VALUES ('2026-03-16', '2026-03-26', 1200, 3, 2);
-
