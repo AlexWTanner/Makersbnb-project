@@ -5,7 +5,7 @@ from lib.database_connection import DatabaseConnection
 from lib.user_repository import UserRepository
 from werkzeug.security import generate_password_hash, check_password_hash
 from lib.listing_repository import ListingRepository
-
+from lib.listing import Listing
 # Create a new Flask app
 app = Flask(__name__)
 app.secret_key = "VolcanoSecret"
@@ -68,6 +68,27 @@ def get_single_listing(id):
     repository = ListingRepository(connection)
     listing = repository.find(id)
     return render_template("show.html", listing=listing)
+
+@app.route("/listings/new", methods=["GET"])
+def get_new_listing():
+    return render_template("new.html")
+
+@app.route('/listings', methods=['POST'])
+def create_listing():
+    connection = get_flask_database_connection(app)
+    repository = ListingRepository(connection)
+    listing = Listing(
+        None, 
+        request.form['name'], 
+        request.form['description'], 
+        request.form['price_per_night'], 
+        request.form['available_from'], 
+        request.form['available_to'],
+        1
+    )
+    repository.create(listing)
+    return redirect(f"/listings/{listing.id}")
+
 # GET /index
 # Returns the homepage
 # Try it:

@@ -1,0 +1,50 @@
+<!-- POST /listings/new -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Add a new listing</title>
+  </head>
+  <body>
+    <h1>New Listing</h1>
+
+    <form action="/listings" method="POST">
+        {% if errors %}
+            <p class="t-errors">
+                Your submission contains errors:
+                {{ errors | join(', ') }}
+            </p>
+        {% endif %}
+        <p>
+        <label for="name">Name</label>
+        <br>
+        <input type="text" name="name" id="name">
+        </p>
+        <p>
+            <label for="description">Description</label>
+            <br>
+            <input type="text" name="description" id="description">
+        </p>
+        <p>
+            <label for="price_per_night">Price per night</label>
+            <br>
+            <input type="text" name="price_per_night" id="price_per_night">
+        </p>
+        <p>
+            <label for="available_from">Avaialable from</label>
+            <br>
+            <input type="text" name="available_from" id="available_from">
+        </p>
+        <p>
+            <label for="available_to">Avaialable to</label>
+            <br>
+            <input type="text" name="available_to" id="available_to">
+        </p>
+
+        
+
+        <p>
+            <input type="submit" value="Create Listing">
+        </p>
+    </form>
+  </body>
+</html>
