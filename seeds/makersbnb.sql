@@ -24,7 +24,7 @@ CREATE TABLE users (
     first_name text,
     last_name text,
     email varchar(255),
-    password varchar(16)
+    password varchar(255)
 );
 
 CREATE SEQUENCE IF NOT EXISTS listings_id_seq;
@@ -70,4 +70,3 @@ INSERT INTO listings (name, description, price_per_night, available_from, availa
 INSERT INTO listings (name, description, price_per_night, available_from, available_to, user_id) VALUES ('21 Carnaby Way', 'Small windowless house', 12.25, '2026-04-01', '2026-05-02', 3);
 
 INSERT INTO bookings (check_in, check_out, total_price, user_id, listing_id) VALUES ('2026-03-16', '2026-03-26', 1200, 3, 2);
-
