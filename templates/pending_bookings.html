@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Pending Bookings</title>
+</head>
+<body>
+    <h1>Pending Bookings</h1>
+    <ul>
+        {% for booking in bookings %}
+            <li>
+                {{ booking.name }} - {{ booking.booking_date }}
+                <form action="/bookings/{{ booking.id }}/approve" method="POST" style="display:inline;">
+                    <button type="submit">Approve</button>
+                </form>
+                <form action="/bookings/{{ booking.id }}/reject" method="POST" style="display:inline;">
+                    <button type="submit">Reject</button>
+                </form>
+            </li>
+        {% else %}
+            <li>No pending bookings</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

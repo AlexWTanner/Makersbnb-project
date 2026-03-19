@@ -28,17 +28,19 @@
         <br>
 
         <form action="/listings/{{ listing.id }}/book" method="POST">
-          <label for="start">Booking date:</label>
+          <label for="booking_date">Booking date:</label>
 
           <input
           type="date"
-          id="start"
-          name="booking_start"
-          value={{listing.available_from}}
-          min={{listing.available_from}}
-          max={{listing.available_to}} />
+          id="booking_date"
+          name="booking_date"
+          value="{{ listing.available_from }}"
+          min="{{ listing.available_from }}"
+          max="{{ listing.available_to }}" required/>
 
-          <br><a href="/confirmation" class="secondary-btn">Request Booking</a>
+          <br>
+
+          <button type="submit" class="secondary-btn">Request Booking</button>
         </form>
 
         </div>

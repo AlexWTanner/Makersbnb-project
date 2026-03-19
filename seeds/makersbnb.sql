@@ -45,9 +45,8 @@ CREATE TABLE listings (
 CREATE SEQUENCE IF NOT EXISTS bookings_id_seq;
 CREATE TABLE bookings (
     id SERIAL PRIMARY KEY,
-    check_in date,
-    check_out date,
-    total_price numeric(10,2),
+    booking_date date,
+    status text DEFAULT 'pending',
     -- The foreign key name is always {other_table_singular}_id
     user_id int,
     constraint fk_user foreign key(user_id)
@@ -69,4 +68,4 @@ INSERT INTO listings (name, description, price_per_night, available_from, availa
 INSERT INTO listings (name, description, price_per_night, available_from, available_to, user_id) VALUES ('45 Buckingham Palace', 'Large house in the city', 120, '2026-03-16', '2026-03-26', 2);
 INSERT INTO listings (name, description, price_per_night, available_from, available_to, user_id) VALUES ('21 Carnaby Way', 'Small windowless house', 12.25, '2026-04-01', '2026-05-02', 3);
 
-INSERT INTO bookings (check_in, check_out, total_price, user_id, listing_id) VALUES ('2026-03-16', '2026-03-26', 1200, 3, 2);
+INSERT INTO bookings (booking_date, status, user_id, listing_id) VALUES ('2026-03-16', 'pending', 3, 2);
