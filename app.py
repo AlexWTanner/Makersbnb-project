@@ -2,6 +2,7 @@ import os
 from flask import Flask, request, render_template, redirect, session
 from lib.database_connection import get_flask_database_connection
 from lib.database_connection import DatabaseConnection
+from lib.booking_repository import BookingRepository
 from lib.user_repository import UserRepository
 from werkzeug.security import generate_password_hash, check_password_hash
 from lib.listing_repository import ListingRepository
@@ -88,10 +89,63 @@ def create_listing():
     )
     repository.create(listing)
     return redirect(f"/listings/{listing.id}")
-
+    
 @app.route("/confirmation", methods=["GET"])
 def get_confirmation():
     return render_template("confirmation.html")
+
+@app.route("/listings/<int:id>/book", methods=["POST"])
+def request_booking(id):
+    if "user_id" not in session:
+        return redirect("/login")
+        
+    connection = get_flask_database_connection(app)
+
+    listing_repo = ListingRepository(connection)
+    booking_repo = BookingRepository(connection)
+
+    listing = listing_repo.find(id)
+
+    booking_date = request.form.get("booking_date")
+    user_id = session["user_id"]
+
+    existing = booking_repo.find_confirmed_booking(id, booking_date)
+
+    if existing:
+        return "This date is already booked"
+    
+    booking_repo.create(user_id, id, booking_date, "pending")
+
+    return redirect("/confirmation")
+
+@app.route("/pending-bookings", methods=["GET"])
+def pending_bookings():
+    connection = get_flask_database_connection(app)
+    booking_repo = BookingRepository(connection)
+
+    user_id = session["user_id"]
+
+    bookings = booking_repo.find_pending_for_host(user_id)
+
+    return render_template("pending_bookings.html", bookings=bookings)
+
+@app.route("/bookings/<int:id>/approve", methods=["POST"])
+def approve_booking(id):
+    connection = get_flask_database_connection(app)
+    booking_repo = BookingRepository(connection)
+
+    booking_repo.update_status(id, "confirmed")
+
+    return redirect("/pending-bookings")
+
+@app.route("/bookings/<int:id>/reject", methods=["POST"])
+def reject_booking(id):
+    connection = get_flask_database_connection(app)
+    booking_repo = BookingRepository(connection)
+
+    booking_repo.update_status(id, "rejected")
+
+    return redirect("/pending-bookings")
 
 # GET /index
 # Returns the homepage
