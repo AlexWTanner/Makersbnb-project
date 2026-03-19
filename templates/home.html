@@ -9,23 +9,24 @@
             If you're wondering how the CSS file below is being loaded.
         -->
     
-        <!-- <link rel="stylesheet" href="/static/style.css" > -->
+        <link rel="stylesheet" href="/static/style.css" >
     </head>
     <body>
+        <div class="page-container">
         <h1>Listings</h1>
 
-    <ul>
+    <ul class="listing-list">
       {% for listing in listings %}
-        <li>
+        <li class="listing-card">
             
           <a href="/listings/{{listing.id}}">{{listing.name}}</a>
         
         </li>
       {% endfor %}
     </ul>
+
+    <a href="/listings/new" class="primary-btn">Add New Listing</a>
     
-    <p>
-      <a href="/listings/new">Add New Listing</a>
-    </p>
+    </div>
     </body>
 </html>
