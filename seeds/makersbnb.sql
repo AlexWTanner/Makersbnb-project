@@ -51,10 +51,6 @@ CREATE TABLE bookings (
     -- The foreign key name is always {other_table_singular}_id
     user_id int,
     constraint fk_user foreign key(user_id)
-<<<<<<< HEAD
-    references users(id)
-    on delete cascade,
-=======
         references users(id)
         on delete cascade,
 >>>>>>> bf4f6ee89c2caeda15c6ded0696f5208be80fac8
