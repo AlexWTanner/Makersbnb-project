@@ -40,6 +40,20 @@ The page returned by POST
 def test_create_listing(page, test_web_address, db_connection):
     page.set_default_timeout(1000)
     db_connection.seed("seeds/makersbnb.sql")
+    #sign up first
+    page.goto(f"http://{test_web_address}/")
+    page.fill("input[name='first_name']", "Test")
+    page.fill("input[name='last_name']", "User")
+    page.fill("input[name='email']", "test@example.com")
+    page.fill("input[name='password']", "password123")
+    page.click('text=" Sign Up"')
+
+    #then login
+    page.goto(f"http://{test_web_address}/login")
+    page.fill("input[name='email']", "test@example.com")
+    page.fill("input[name='password']", "password123")
+    page.click('text="Login"')
+
     page.goto(f"http://{test_web_address}/listings")
     page.click('text="Add New Listing"')
 
@@ -60,6 +74,41 @@ def test_create_listing(page, test_web_address, db_connection):
     expect(available_from_tag).to_have_text("Available from: 2026-04-01")
     available_to_tag = page.locator("#t-available_to")
     expect(available_to_tag).to_have_text("Available to: 2026-04-25")
+
+def test_redirects_to_login_page_when_not_logged_in(page, test_web_address, db_connection):
+    page.set_default_timeout(1000)
+    db_connection.seed("seeds/makersbnb.sql")
+    page.goto(f"http://{test_web_address}/listings")
+    page.click('text="Add New Listing"')
+    expect(page).to_have_url(f"http://{test_web_address}/login")
+
+def test_create_listing_with_empty_field_causes_error(page, test_web_address,db_connection):
+    page.set_default_timeout(1000)
+    db_connection.seed("seeds/makersbnb.sql")
+    #sign up first
+    page.goto(f"http://{test_web_address}/")
+    page.fill("input[name='first_name']", "Test")
+    page.fill("input[name='last_name']", "User")
+    page.fill("input[name='email']", "test@example.com")
+    page.fill("input[name='password']", "password123")
+    page.click('text=" Sign Up"')
+
+    #then login
+    page.goto(f"http://{test_web_address}/login")
+    page.fill("input[name='email']", "test@example.com")
+    page.fill("input[name='password']", "password123")
+    page.click('text="Login"')
+
+    #submit with empty price
+    page.goto(f"http://{test_web_address}/listings/new")
+    page.fill("input[name='name']", "Test Listing")
+    page.fill("input[name='description']", "Test description")
+    page.fill("input[name='price_per_night']", "")
+    page.fill("input[name='available_from']", "2026-04-01")
+    page.fill("input[name='available_to']", "2026-04-25")
+    page.click('text="Create Listing"')
+    error_tag = page.locator("#t-error")
+    expect(error_tag).to_have_text("Required field is missing!")
 
 
 # """
