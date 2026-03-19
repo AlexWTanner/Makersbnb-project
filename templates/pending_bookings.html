@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
     <title>Pending Bookings</title>
+    <link rel="stylesheet" href="/static/style.css" >
 </head>
 <body>
+    <div class="page-container">
     <h1>Pending Bookings</h1>
-    <ul>
+    <ul class="listing-list">
         {% for booking in bookings %}
-            <li>
+            <li class="listing-card">
                 {{ booking.name }} - {{ booking.booking_date }}
                 <form action="/bookings/{{ booking.id }}/approve" method="POST" style="display:inline;">
                     <button type="submit">Approve</button>
@@ -20,5 +22,6 @@
             <li>No pending bookings</li>
         {% endfor %}
     </ul>
+    </div>
 </body>
 </html>
