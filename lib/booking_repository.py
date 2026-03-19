@@ -16,7 +16,7 @@ class BookingRepository:
     def find_pending_for_host(self, user_id):
         query = "SELECT b.id, b.booking_date, l.name FROM bookings b JOIN listings l ON b.listing_id = l.id  WHERE l.user_id = %s AND b.status = 'pending'"
         results = self._connection.execute(query, (user_id,))
-        return [{"id": r[0], "booking_date": r[1], "name": r[2]} for r in results]
+        return [{"id": r["id"], "booking_date": r["booking_date"], "name": r["name"]} for r in results]
     
     def update_status(self, booking_id, status):
         query = "UPDATE bookings SET status = %s WHERE id = %s"

@@ -130,7 +130,7 @@ def request_booking(id):
 
     existing = booking_repo.find_confirmed_booking(id, booking_date)
 
-    if existing:
+    if len(existing) > 0:
         return "This date is already booked"
     
     booking_repo.create(user_id, id, booking_date, "pending")
@@ -139,6 +139,9 @@ def request_booking(id):
 
 @app.route("/pending-bookings", methods=["GET"])
 def pending_bookings():
+    if "user_id" not in session:
+        return redirect("/login")
+
     connection = get_flask_database_connection(app)
     booking_repo = BookingRepository(connection)
 
