@@ -14,7 +14,7 @@ body{
     padding: 50px;
     border-radius: 10px;
     width: 300px;
-    height: 400px;
+    height: 600px;
     text-align: center;
 }
 
@@ -125,5 +125,26 @@ h1{
 
 .secondary-btn:hover{
     background-color: #0176c0;
+    color: white;
+}
+
+.navbar{
+    width: 100%;
+    color: white;
+    display: flex;
+    list-style-type: none;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 15px 30px;
+    background-color: rgba(236, 15, 170, 0.531);
+}
+
+.nav-right a{
+    color: white;
+}
+
+
+.nav-left a{
     color: white;
 }

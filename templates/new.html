@@ -3,16 +3,17 @@
 <html lang="en">
   <head>
     <title>Add a new listing</title>
+    <link rel="stylesheet" href="/static/style.css" >
   </head>
   <body>
-    <h1>New Listing</h1>
-
-    <form action="/listings" method="POST">
-        {% if error %}
-            <p id="t-error">
-                {{ error }}
+      
+      <form action="/listings" class="form-container" method="POST">
+          {% if error %}
+          <p id="t-error">
+              {{ error }}
             </p>
-        {% endif %}
+            {% endif %}
+            <h2>New Listing</h2>
         <p>
         <label for="name">Name</label>
         <br>
