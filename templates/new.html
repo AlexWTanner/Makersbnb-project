@@ -8,10 +8,9 @@
     <h1>New Listing</h1>
 
     <form action="/listings" method="POST">
-        {% if errors %}
-            <p class="t-errors">
-                Your submission contains errors:
-                {{ errors | join(', ') }}
+        {% if error %}
+            <p id="t-error">
+                {{ error }}
             </p>
         {% endif %}
         <p>
@@ -30,12 +29,12 @@
             <input type="text" name="price_per_night" id="price_per_night">
         </p>
         <p>
-            <label for="available_from">Avaialable from</label>
+            <label for="available_from">Available from</label>
             <br>
             <input type="text" name="available_from" id="available_from">
         </p>
         <p>
-            <label for="available_to">Avaialable to</label>
+            <label for="available_to">Available to</label>
             <br>
             <input type="text" name="available_to" id="available_to">
         </p>

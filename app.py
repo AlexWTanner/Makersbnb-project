@@ -33,6 +33,9 @@ def post_signup():
 
     user_repo.create(first_name, last_name, email, password_hash)
 
+    user = user_repo.find_by_email(email)
+    session["user_id"] = user["id"]
+
     return redirect("/listings")
 
 @app.route("/login", methods=["GET"])
@@ -71,20 +74,36 @@ def get_single_listing(id):
 
 @app.route("/listings/new", methods=["GET"])
 def get_new_listing():
+    if "user_id" not in session:
+        return redirect("/login")
     return render_template("new.html")
 
 @app.route('/listings', methods=['POST'])
 def create_listing():
+    if "user_id" not in session:
+        return redirect("/login")
+
     connection = get_flask_database_connection(app)
     repository = ListingRepository(connection)
+
+    name = request.form['name']
+    description = request.form['description']
+    price_per_night = request.form['price_per_night']
+    available_from = request.form['available_from']
+    available_to = request.form['available_to']
+
+
+    if not name or not description or not price_per_night or not available_from or not available_to:
+        return render_template("new.html", error ="Required field is missing!")
+
     listing = Listing(
         None, 
-        request.form['name'], 
-        request.form['description'], 
-        request.form['price_per_night'], 
-        request.form['available_from'], 
-        request.form['available_to'],
-        1
+        name, 
+        description, 
+        price_per_night, 
+        available_from, 
+        available_to,
+        session["user_id"]
     )
     repository.create(listing)
     return redirect(f"/listings/{listing.id}")
