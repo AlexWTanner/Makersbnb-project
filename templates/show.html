@@ -25,9 +25,25 @@
             {{listing.available_to}}
         </p>
         
-        <a href="/listings" class="secondary-btn">Go back to all listings</a>
+        <br>
+
+        <form action="/listings/{{ listings.id }}/book" method="POST">
+          <label for="start">Booking date:</label>
+
+          <input
+          type="date"
+          id="start"
+          name="booking_start"
+          value={{listing.available_from}}
+          min={{listing.available_from}}
+          max={{listing.available_to}} />
+
+          <br><a href="/confirmation" class="secondary-btn">Request Booking</a>
+        </form>
 
         </div>
+        
+        <br><a href="/listings" class="secondary-btn">Go back to all listings</a>
     </div>
   </body>
 </html>

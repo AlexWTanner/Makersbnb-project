@@ -89,6 +89,10 @@ def create_listing():
     repository.create(listing)
     return redirect(f"/listings/{listing.id}")
 
+@app.route("/confirmation", methods=["GET"])
+def get_confirmation():
+    return render_template("confirmation.html")
+
 # GET /index
 # Returns the homepage
 # Try it:
