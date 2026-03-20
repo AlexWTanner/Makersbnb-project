@@ -5,7 +5,19 @@
     <title>Add a new listing</title>
     <link rel="stylesheet" href="/static/style.css" >
   </head>
-  <body>
+    <div class="navbar">
+      <div class="nav-left">
+          <a href="/listings" class="logo">MakersBnB</a>
+      </div>
+
+      <div class="nav-right">
+          <a href="/listings">Home</a>
+          <a href="/listings/new">Add Listing</a>
+          <a href="/pending-bookings">Pending</a>
+          <a href="/login">Logout</a>
+      </div>
+    </div>
+  <body class="form-page">
       
       <form action="/listings" class="form-container" method="POST">
           {% if error %}
@@ -43,7 +55,7 @@
         
 
         <p>
-            <input type="submit" value="Create Listing">
+            <input id="input-submit" type="submit" value="Create Listing">
         </p>
     </form>
   </body>

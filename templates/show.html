@@ -5,6 +5,19 @@
   </head>
     <link rel="stylesheet" href="/static/style.css" >
   <body>
+      <div class="navbar">
+      <div class="nav-left">
+          <a href="/listings" class="logo">MakersBnB</a>
+      </div>
+
+      <div class="nav-right">
+          <a href="/listings">Home</a>
+          <a href="/listings/new">Add Listing</a>
+          <a href="/pending-bookings">Pending</a>
+          <a href="/login">Logout</a>
+      </div>
+    </div>
+
     <div class="page-container">
         <div class="listing-detail-card">
         <h1>Listing: {{listing.name}}</h1>
